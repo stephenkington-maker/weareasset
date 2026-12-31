@@ -464,6 +464,7 @@ body.menu-is-open .menu-loc{display:block}
 .about-body{font-size:15px;font-weight:300;line-height:1.8;color:var(--dim);max-width:480px}
 .about-line{width:40px;height:2px;background:var(--olive);margin:28px 0}
 .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.section-break{width:100%;height:5vh;min-height:46px;background:#0d0c0a url("slide1-bg.jpg") center 42%/cover no-repeat}
 .stat-card{padding:36px 32px;background:var(--surface);border:1px solid var(--border);transition:border-color .3s,background .3s;position:relative}
 .stat-corner-icon{position:absolute;top:24px;right:24px;width:22px;height:22px;color:var(--olive);opacity:.5;transition:opacity .3s}
 .stat-card:hover .stat-corner-icon{opacity:.9}
@@ -493,14 +494,15 @@ body.menu-is-open .menu-loc{display:block}
 .services-inner{max-width:1440px;margin:0 auto}
 .services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px}
 .srv-card{
-  background:var(--bg);padding:52px 44px 56px;position:relative;overflow:hidden;cursor:none;
+  background:var(--bg);padding:40px 44px 44px;position:relative;overflow:hidden;cursor:none;
   border:1px solid var(--border);
   transition:background .4s var(--ease),border-color .3s;
 }
 .srv-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--olive);transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
 .srv-card:hover{background:var(--surface2);border-color:var(--olive)}
 .srv-card:hover::before{transform:scaleX(1)}
-.srv-num{font-size:11px;font-weight:600;letter-spacing:.15em;color:var(--olive);opacity:.6;margin-bottom:40px}
+.srv-num{display:none}
+.srv-card .srv-corner-icon{display:none}
 .srv-corner-icon{position:absolute;top:24px;right:24px;width:22px;height:22px;color:var(--olive);opacity:.5;transition:opacity .3s}
 .srv-card:hover .srv-corner-icon{opacity:.9}
 .srv-corner-icon svg{width:100%;height:100%}
@@ -957,6 +959,9 @@ footer{border-top:1px solid var(--border);padding:60px 48px;display:grid;grid-te
     <div class="stat-card reveal rd3"><div class="stat-num">3<sup>×</sup></div><div class="stat-label">Avg Revenue Lift</div><div class="stat-corner-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div></div>
   </div>
 </section>
+
+<!-- SECTION BREAK BAND -->
+<div class="section-break" role="presentation"></div>
 
 <!-- SERVICES -->
 <section id="services" style="position:relative;overflow:hidden">
