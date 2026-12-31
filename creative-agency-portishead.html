@@ -214,5 +214,40 @@ footer{border-top:1px solid var(--border);padding:60px 48px;display:grid;grid-te
   <p class="footer-copy">© 2026 ASSET Studio · Portishead · Bristol · North Somerset</p>
 </div>
 
+<!-- ASSET live chat (tawk.to + custom launcher) -->
+<style>
+#asset-chat{position:fixed;right:24px;bottom:24px;z-index:9999;width:64px;height:64px;border-radius:50%;background:#17160f;border:1px solid rgba(154,166,122,.5);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .25s ease;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:0}
+#asset-chat:hover{transform:translateY(-3px)}
+#asset-chat svg{width:34px;height:34px;display:block}
+@keyframes acDot{0%,70%,100%{opacity:.28}35%{opacity:1}}
+#asset-chat .acd{animation:acDot 1.3s infinite}
+#asset-chat .acd2{animation-delay:.18s}
+#asset-chat .acd3{animation-delay:.36s}
+@media (prefers-reduced-motion:reduce){#asset-chat .acd{animation:none;opacity:.9}}
+</style>
+<button id="asset-chat" aria-label="Chat with ASSET" type="button">
+  <svg viewBox="0 0 26 26" aria-hidden="true">
+    <path d="M5 4.5h16a2.4 2.4 0 0 1 2.4 2.4v8.4a2.4 2.4 0 0 1-2.4 2.4H10.5l-4.8 3.6a.5.5 0 0 1-.8-.4V6.9A2.4 2.4 0 0 1 5 4.5z" fill="none" stroke="#F4F1EB" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle class="acd" cx="9.4" cy="11.1" r="1.25" fill="#9aa67a"/>
+    <circle class="acd acd2" cx="13.2" cy="11.1" r="1.25" fill="#9aa67a"/>
+    <circle class="acd acd3" cx="17" cy="11.1" r="1.25" fill="#9aa67a"/>
+  </svg>
+</button>
+<!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+Tawk_API.onLoad=function(){Tawk_API.hideWidget();};
+Tawk_API.onChatMinimized=function(){Tawk_API.hideWidget();};
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b36536cacddac438739931f/1kb63bog7';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+(function(){var b=document.getElementById('asset-chat');if(b){b.addEventListener('click',function(){if(window.Tawk_API&&Tawk_API.maximize){Tawk_API.maximize();}});}})();
+</script>
+<!--End of Tawk.to Script-->
 </body>
 </html>
