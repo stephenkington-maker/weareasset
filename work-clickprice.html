@@ -91,6 +91,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .cs-stat-label{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dimmer)}
 
 /* GALLERY */
+.cs-stack{margin:72px 0;display:flex;flex-direction:column;gap:44px}
+.cs-shot{margin:0}
+.cs-shot img{display:block;width:100%;height:auto;border:1px solid var(--border)}
+.cs-shot figcaption{margin-top:12px;font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dimmer)}
 .cs-gallery{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:72px 0}
 .cs-gallery .g-item{aspect-ratio:4/3;border:1px solid var(--border);background-color:var(--surface);background-image:url('images/project1.jpg');background-repeat:no-repeat;position:relative;overflow:hidden}
 .cs-gallery .g-item.wide{grid-column:1/3;aspect-ratio:16/7}
@@ -186,21 +190,9 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
     </div>
   </section>
 
-  <div class="cs-gallery">
-    <div class="g-item wide" style="background-size:cover;background-position:center"><span class="g-cap">The builder in context, tablet experience</span></div>
-    <div class="g-item" style="background-image:url('images/cp-windows.jpg');background-size:cover;background-position:center top"><span class="g-cap">Windows builder, live preview &amp; colours</span></div>
-    <div class="g-item" style="background-image:url('images/cp-designer.jpg');background-size:cover;background-position:center top"><span class="g-cap">Bi-fold designer, choose your configuration</span></div>
-  </div>
-
-  <div class="cs-stats">
-    <div class="cs-stat"><div class="cs-stat-num">3<sup>min</sup></div><div class="cs-stat-label">Average time to a complete spec</div></div>
-    <div class="cs-stat"><div class="cs-stat-num">100<sup>%</sup></div><div class="cs-stat-label">Price transparency, no quote wait</div></div>
-    <div class="cs-stat"><div class="cs-stat-num">1<sup>flow</sup></div><div class="cs-stat-label">From inspiration to checkout</div></div>
-  </div>
-
-  <div class="cs-gallery" style="margin-top:0">
-    <div class="g-item" style="background-image:url('images/cp-bifolds.jpg');background-size:cover;background-position:center top"><span class="g-cap">Bi-fold doors, product landing page</span></div>
-    <div class="g-item" style="background-image:url('images/cp-home.jpg');background-size:cover;background-position:center top"><span class="g-cap">Homepage, build, customise &amp; buy</span></div>
+  <div class="cs-stack">
+    <figure class="cs-shot"><img src="images/stack-windows.jpg" alt="Click Price Windows Builder interface" loading="lazy"><figcaption>Windows builder — live preview, colours &amp; options</figcaption></figure>
+    <figure class="cs-shot"><img src="images/stack-pages.jpg" alt="Click Price homepage and Bi-Fold Doors landing page" loading="lazy"><figcaption>Homepage &amp; bi-fold doors landing page</figcaption></figure>
   </div>
 
   <section class="cs-section">
@@ -234,7 +226,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 (function(){
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
   // Fade-in on scroll
-  var els=document.querySelectorAll('.cs-meta-item,.cs-section,.cs-gallery .g-item,.cs-stat,.cs-quote');
+  var els=document.querySelectorAll('.cs-meta-item,.cs-section,.cs-shot,.cs-quote');
   if(!reduce&&'IntersectionObserver'in window){
     els.forEach(function(el,i){el.classList.add('reveal-up');el.style.transitionDelay=((i%4)*0.07).toFixed(2)+'s';});
     var io=new IntersectionObserver(function(entries){
