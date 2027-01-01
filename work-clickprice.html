@@ -9,7 +9,7 @@
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <meta property="og:title" content="Click Price Door Builder | ASSET Studio Case Study">
 <meta property="og:description" content="Interactive bespoke door builder UI, designed to let customers build, customise and buy in real time.">
-<meta property="og:image" content="https://weareasset.co.uk/project1.jpg">
+<meta property="og:image" content="https://weareasset.co.uk/images/project1.jpg">
 <meta property="og:url" content="https://weareasset.co.uk/work-clickprice.html">
 <meta property="og:type" content="article">
 <script type="application/ld+json">
@@ -19,7 +19,7 @@
   "headline": "Click Price Door Builder, UI Design Case Study",
   "author": {"@type": "Organization", "name": "ASSET Studio"},
   "publisher": {"@type": "Organization", "name": "ASSET Studio", "url": "https://weareasset.co.uk"},
-  "image": "https://weareasset.co.uk/project1.jpg",
+  "image": "https://weareasset.co.uk/images/project1.jpg",
   "url": "https://weareasset.co.uk/work-clickprice.html"
 }
 </script>
@@ -44,7 +44,8 @@ img{max-width:100%;display:block}
 
 /* NAV */
 nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:0 40px;height:var(--nav-h);background:rgba(13,12,10,.85);backdrop-filter:blur(18px);border-bottom:1px solid var(--border)}
-.nav-logo{font-size:20px;font-weight:700;letter-spacing:.32em}
+.nav-logo{height:30px;display:flex;align-items:center}
+.nav-logo svg{height:30px;width:auto}
 .nav-back{display:flex;align-items:center;gap:10px;font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);transition:color .2s}
 .nav-back:hover{color:var(--olive)}
 
@@ -52,7 +53,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 .cs-hero{padding:calc(var(--nav-h) + 80px) 24px 0;max-width:1100px;margin:0 auto}
 .cs-eye{display:flex;align-items:center;gap:14px;font-size:11px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--olive);margin-bottom:28px}
 .cs-eye::before{content:'';width:32px;height:1px;background:var(--olive)}
-.cs-title{font-size:clamp(34px,5.5vw,64px);font-weight:800;letter-spacing:-.03em;line-height:1.02;margin-bottom:24px}
+.cs-title{font-size:clamp(26px,3.6vw,46px);font-weight:800;letter-spacing:-.03em;line-height:1.05;margin-bottom:24px}
 .cs-title em{font-family:var(--fs);font-style:italic;font-weight:400;color:var(--olive)}
 .cs-intro{font-size:clamp(15px,1.6vw,17px);color:var(--dim);max-width:680px;margin-bottom:56px}
 
@@ -64,7 +65,15 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 
 /* HERO IMAGE */
 .cs-hero-img{max-width:1344px;margin:0 auto 96px;padding:0 24px}
-.cs-hero-img .frame{aspect-ratio:16/8;background:url('project1.jpg') center/cover no-repeat;border:1px solid var(--border)}
+.cs-hero-img{overflow:hidden}
+.cs-hero-img .frame{aspect-ratio:16/8;background:url('images/project1.jpg') center/cover no-repeat;border:1px solid var(--border);will-change:background-position}
+
+/* SCROLL REVEAL */
+.reveal-up{opacity:0;transform:translateY(26px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+.reveal-up.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.reveal-up{opacity:1;transform:none;transition:none}}
+.cs-gallery .g-item{transition:opacity .7s var(--ease),transform .7s var(--ease),filter .5s var(--ease)}
+.cs-gallery .g-item:hover{filter:brightness(1.08)}
 
 /* BODY */
 .cs-body{max-width:1100px;margin:0 auto;padding:0 24px 120px}
@@ -83,7 +92,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 
 /* GALLERY */
 .cs-gallery{display:grid;grid-template-columns:1fr 1fr;gap:3px;margin:72px 0}
-.cs-gallery .g-item{aspect-ratio:4/3;border:1px solid var(--border);background-color:var(--surface);background-image:url('project1.jpg');background-repeat:no-repeat;position:relative;overflow:hidden}
+.cs-gallery .g-item{aspect-ratio:4/3;border:1px solid var(--border);background-color:var(--surface);background-image:url('images/project1.jpg');background-repeat:no-repeat;position:relative;overflow:hidden}
 .cs-gallery .g-item.wide{grid-column:1/3;aspect-ratio:16/7}
 .g-cap{position:absolute;bottom:0;left:0;right:0;padding:14px 18px;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);background:linear-gradient(to top,rgba(13,12,10,.85),transparent)}
 
@@ -122,13 +131,24 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 <body>
 
 <nav>
-  <a href="/" class="nav-logo" aria-label="ASSET Studio home">ΛSSET</a>
+  <a href="/" class="nav-logo" aria-label="ASSET Studio, Return to homepage">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 545.1 197.7">
+      <polygon points="88.7 112.1 98.4 135 98.6 134.9 88.9 112.1 88.7 112.1" fill="#F4F1EB"/>
+      <polygon points="69.3 65.1 69 65.6 85.2 103.8 85.5 103.8 69.3 65.1" fill="#F4F1EB"/>
+      <polygon points="69.3 65.1 98.6 134.9 106.9 131.2 74.9 55.7 63.6 55.7 29.9 135.2 39.9 135.2 41 132.5 69.3 65.1" fill="#F4F1EB"/>
+      <path d="M209.1,113.2c0-4-1-7.3-2.9-9.8-2-2.6-4.6-4.7-7.8-6.3-3.2-1.6-6.8-3-10.7-4.1-3.9-1.1-7.8-2.1-11.7-2.9-3.9-.9-7.5-1.9-10.7-2.9-3.2-1.1-5.8-2.4-7.8-4.1-2-1.6-2.9-3.8-2.9-6.4s.3-2.8.8-4.3c.5-1.5,1.5-3,3-4.4,1.5-1.4,3.6-2.5,6.4-3.4,2.8-.9,6.4-1.3,10.9-1.3,7.3,0,12.7,1.4,16.2,4.1,3.4,2.6,5.3,5.8,5.9,9.6l8.8-3c-.6-2.7-1.7-5.2-3.3-7.6-2.3-3.4-5.7-6.2-10.3-8.3-4.6-2.1-10.4-3.2-17.4-3.2s-17.4,2-22.4,6.1c-5,4.1-7.5,9.4-7.5,15.8s1,7.1,2.9,9.7c2,2.5,4.6,4.6,7.8,6.2,3.2,1.6,6.8,2.9,10.7,4,3.9,1,7.7,2,11.6,2.9,3.8.9,7.4,1.9,10.6,3.1,3.2,1.1,5.8,2.5,7.8,4.3,2,1.7,2.9,4,2.9,6.8,0,4.6-2,8.1-5.9,10.5-3.9,2.4-9.2,3.5-16,3.5s-8.7-.6-12.5-1.7c-3.8-1.1-6.9-2.9-9.2-5.2-2.2-2.2-3.4-5.1-3.8-8.6l-8.8,3.5c.7,3.1,1.9,5.9,3.6,8.6,2.4,3.8,6.1,6.7,11,8.8,4.9,2.1,11.2,3.2,19.1,3.2s17.4-2,23-5.9c5.6-4,8.4-9.6,8.4-17Z" fill="#F4F1EB"/>
+      <path d="M308.2,66.3c-2.3-3.4-5.7-6.2-10.3-8.3-4.6-2.1-10.4-3.2-17.4-3.2s-17.4,2-22.4,6.1c-5,4.1-7.5,9.4-7.5,15.8s1,7.1,2.9,9.7c2,2.5,4.6,4.6,7.8,6.2,3.2,1.6,6.8,2.9,10.7,4,3.9,1,7.7,2,11.6,2.9,3.8.9,7.4,1.9,10.6,3.1,3.2,1.1,5.8,2.5,7.8,4.3,2,1.7,2.9,4,2.9,6.8,0,4.6-2,8.1-5.9,10.5-3.9,2.4-9.2,3.5-16,3.5s-8.7-.6-12.5-1.7c-3.8-1.1-6.9-2.9-9.2-5.2-2.1-2.1-3.3-4.8-3.7-8.1l-8.7,3.4c.7,2.9,1.9,5.6,3.5,8.1,2.4,3.8,6.1,6.7,11,8.8,4.9,2.1,11.2,3.2,19.1,3.2s17.4-2,23-5.9c5.6-4,8.4-9.6,8.4-17s-1-7.3-2.9-9.8c-2-2.6-4.6-4.7-7.8-6.3-3.2-1.6-6.8-3-10.7-4.1-3.9-1.1-7.8-2.1-11.7-2.9-3.9-.9-7.5-1.9-10.7-2.9-3.2-1.1-5.8-2.4-7.8-4.1-2-1.6-2.9-3.8-2.9-6.4s.3-2.8.8-4.3c.5-1.5,1.5-3,3-4.4,1.5-1.4,3.6-2.5,6.4-3.4,2.8-.9,6.4-1.3,10.9-1.3,7.3,0,12.7,1.4,16.2,4.1,3.4,2.7,5.4,6,6,9.9l8.8-3c-.6-2.8-1.7-5.4-3.3-7.8Z" fill="#F4F1EB"/>
+      <polygon points="359.2 135.2 417.6 135.2 417.6 126.5 368.2 126.5 368.2 99.8 412.3 99.8 412.3 91 368.2 91 368.2 64.4 417.6 64.4 417.6 55.7 359.2 55.7 359.2 135.2" fill="#F4F1EB"/>
+      <polygon points="519.7 64.2 519.7 55.7 455.3 55.7 455.3 64.2 483 64.2 483 135.1 492 131.2 492 64.2 519.7 64.2" fill="#F4F1EB"/>
+      <polygon points="483 135.2 492 135.2 492 131.2 483 135.1 483 135.2" fill="#F4F1EB"/>
+    </svg>
+  </a>
   <a href="/#work" class="nav-back">← Back to Work</a>
 </nav>
 
 <header class="cs-hero">
   <p class="cs-eye">Case Study · UI Design</p>
-  <h1 class="cs-title">Click Price<br><em>Door Builder.</em></h1>
+  <h1 class="cs-title">Click Price <em>Door Builder.</em></h1>
   <p class="cs-intro">An interactive, bespoke door configurator that lets customers design, visualise and buy their perfect front door in real time, removing friction from a traditionally slow, quote-driven sales process.</p>
 
   <div class="cs-meta">
@@ -168,8 +188,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 
   <div class="cs-gallery">
     <div class="g-item wide" style="background-size:cover;background-position:center"><span class="g-cap">The builder in context, tablet experience</span></div>
-    <div class="g-item" style="background-size:220%;background-position:62% 38%"><span class="g-cap">Live door preview &amp; colour swatches</span></div>
-    <div class="g-item" style="background-size:240%;background-position:88% 45%"><span class="g-cap">Configuration panels, style, glass, colour</span></div>
+    <div class="g-item" style="background-image:url('images/cp-windows.jpg');background-size:cover;background-position:center top"><span class="g-cap">Windows builder, live preview &amp; colours</span></div>
+    <div class="g-item" style="background-image:url('images/cp-designer.jpg');background-size:cover;background-position:center top"><span class="g-cap">Bi-fold designer, choose your configuration</span></div>
   </div>
 
   <div class="cs-stats">
@@ -179,8 +199,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
   </div>
 
   <div class="cs-gallery" style="margin-top:0">
-    <div class="g-item" style="background-size:300%;background-position:30% 60%"><span class="g-cap">Accessory &amp; hardware selection</span></div>
-    <div class="g-item" style="background-size:260%;background-position:50% 20%"><span class="g-cap">"Your Spec" running summary</span></div>
+    <div class="g-item" style="background-image:url('images/cp-bifolds.jpg');background-size:cover;background-position:center top"><span class="g-cap">Bi-fold doors, product landing page</span></div>
+    <div class="g-item" style="background-image:url('images/cp-home.jpg');background-size:cover;background-position:center top"><span class="g-cap">Homepage, build, customise &amp; buy</span></div>
   </div>
 
   <section class="cs-section">
@@ -209,9 +229,40 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
   <a href="mailto:info@weareasset.co.uk">info@weareasset.co.uk</a>
 </footer>
 
+<!-- Scroll reveal + hero parallax -->
+<script>
+(function(){
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion:reduce)').matches;
+  // Fade-in on scroll
+  var els=document.querySelectorAll('.cs-meta-item,.cs-section,.cs-gallery .g-item,.cs-stat,.cs-quote');
+  if(!reduce&&'IntersectionObserver'in window){
+    els.forEach(function(el,i){el.classList.add('reveal-up');el.style.transitionDelay=((i%4)*0.07).toFixed(2)+'s';});
+    var io=new IntersectionObserver(function(entries){
+      entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{threshold:0.12,rootMargin:'0px 0px -8% 0px'});
+    els.forEach(function(el){io.observe(el);});
+  }
+  // Hero parallax
+  var frame=document.querySelector('.cs-hero-img .frame');
+  if(frame&&!reduce){
+    var ticking=false;
+    function upd(){
+      var r=frame.getBoundingClientRect(),vh=window.innerHeight||document.documentElement.clientHeight;
+      var progress=((r.top+r.height/2)-vh/2)/vh;          // ~ -1 (below) .. +1 (above)
+      var shift=Math.max(-36,Math.min(36,progress*-40));  // bounded ±36px
+      frame.style.backgroundPosition='center calc(50% + '+shift.toFixed(1)+'px)';
+      ticking=false;
+    }
+    window.addEventListener('scroll',function(){if(!ticking){requestAnimationFrame(upd);ticking=true;}},{passive:true});
+    window.addEventListener('resize',upd,{passive:true});
+    upd();
+  }
+})();
+</script>
+
 <!-- ASSET live chat (tawk.to + custom launcher) -->
 <style>
-#asset-chat{position:fixed;right:24px;bottom:24px;z-index:9999;width:64px;height:64px;border-radius:50%;background:#17160f;border:1px solid rgba(154,166,122,.5);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .25s ease;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:0}
+#asset-chat{position:fixed;right:24px;bottom:24px;z-index:9999;width:64px;height:64px;border-radius:50%;background:#ffffff;border:1px solid rgba(0,0,0,.06);cursor:pointer;display:flex;align-items:center;justify-content:center;transition:transform .25s ease;box-shadow:0 10px 30px rgba(0,0,0,.45);padding:0}
 #asset-chat:hover{transform:translateY(-3px)}
 #asset-chat svg{width:34px;height:34px;display:block}
 @keyframes acDot{0%,70%,100%{opacity:.28}35%{opacity:1}}
@@ -222,10 +273,10 @@ nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:cen
 </style>
 <button id="asset-chat" aria-label="Chat with ASSET" type="button">
   <svg viewBox="0 0 26 26" aria-hidden="true">
-    <path d="M5 4.5h16a2.4 2.4 0 0 1 2.4 2.4v8.4a2.4 2.4 0 0 1-2.4 2.4H10.5l-4.8 3.6a.5.5 0 0 1-.8-.4V6.9A2.4 2.4 0 0 1 5 4.5z" fill="none" stroke="#F4F1EB" stroke-width="1.5" stroke-linejoin="round"/>
-    <circle class="acd" cx="9.4" cy="11.1" r="1.25" fill="#9aa67a"/>
-    <circle class="acd acd2" cx="13.2" cy="11.1" r="1.25" fill="#9aa67a"/>
-    <circle class="acd acd3" cx="17" cy="11.1" r="1.25" fill="#9aa67a"/>
+    <path d="M5 4.5h16a2.4 2.4 0 0 1 2.4 2.4v8.4a2.4 2.4 0 0 1-2.4 2.4H10.5l-4.8 3.6a.5.5 0 0 1-.8-.4V6.9A2.4 2.4 0 0 1 5 4.5z" fill="none" stroke="#0d0c0a" stroke-width="1.5" stroke-linejoin="round"/>
+    <circle class="acd" cx="9.4" cy="11.1" r="1.25" fill="#0d0c0a"/>
+    <circle class="acd acd2" cx="13.2" cy="11.1" r="1.25" fill="#0d0c0a"/>
+    <circle class="acd acd3" cx="17" cy="11.1" r="1.25" fill="#0d0c0a"/>
   </svg>
 </button>
 <!--Start of Tawk.to Script-->
